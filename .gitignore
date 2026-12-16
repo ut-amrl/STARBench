@@ -1,1 +1,18 @@
-*.egg-info
+# Python caches and builds
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+*.egg-info/
+/build/
+/dist/
+
+# Local datasets and simulator output
+/starbench_data
+/starbench_tasks
+/starbench_data.zip
+/starbench_tasks.zip
+/unity_vol/
+/unity_output/
+/outputs/
+/artifacts/

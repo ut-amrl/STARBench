@@ -1,11 +1,14 @@
-from starbench.action_utils import *
+import os
+if os.environ.get("ROS_VERSION") == "2":
+    from starbench.action_ros2_utils import navigate, pick_by_instance_id, open_by_instance_id, detect_virtual_home_object
+else:
+    from starbench.action_utils import navigate, pick_by_instance_id, open_by_instance_id, detect_virtual_home_object
 from starbench.eval_utils import Evaluator, BaseRobot
 
 from starbench.tracing import task_context, TerminateEpisode, get_task_trace, clear_task_trace
 
 import argparse
 from tqdm import tqdm
-import os
 
 def parse_args():
     parser = argparse.ArgumentParser(description="Evaluate benchmark results")
@@ -50,7 +53,7 @@ def parse_args():
         "--captioner-type",
         type=str,
         default="gpt4o",
-        help="Type of captioner to use"
+        help="Captioner name, use qwen4 for v2"
     )
     parser.add_argument(
         "--agent-name",

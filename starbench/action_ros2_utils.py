@@ -112,6 +112,9 @@ def _call_service(node: Node, client, request, portnum=None):
 @trace_call("navigate_then_observe")
 @_track_skill_timing
 def navigate(pos: List[float], theta: float, portnum=None) -> GetImageAtPoseSrv.Response:
+    """Navigate with [Unity x, z, y] and atan2(forward_z, forward_x) in radians."""
+    if len(pos) not in (2, 3):
+        raise ValueError("Expected [x, z] or [x, z, height]")
     node = _ensure_ros2(portnum)
     service_prefix = f"moma_{portnum}" if portnum is not None else "moma"
     service_name = f"/{service_prefix}/navigate"
@@ -139,26 +142,26 @@ def observe(portnum=None) -> GetImageSrv.Response:
 
 @trace_call("pick")
 @_track_skill_timing
-def pick_by_instance_id(instance_id: str, portnum=None) -> PickObjectSrv.Response:
+def pick_by_instance_id(instance_id: int, portnum=None) -> PickObjectSrv.Response:
     node = _ensure_ros2(portnum)
     service_prefix = f"moma_{portnum}" if portnum is not None else "moma"
     service_name = f"/{service_prefix}/pick_object"
     client = _get_client(node, PickObjectSrv, service_name, portnum=portnum)
 
     req = PickObjectSrv.Request()
-    req.instance_id = instance_id
+    req.instance_id = int(instance_id)
     return _call_service(node, client, req, portnum=portnum)
 
 @trace_call("open")
 @_track_skill_timing
-def open_by_instance_id(instance_id: str, portnum=None) -> OpenVirtualHomeObjectSrv.Response:
+def open_by_instance_id(instance_id: int, portnum=None) -> OpenVirtualHomeObjectSrv.Response:
     node = _ensure_ros2(portnum)
     service_prefix = f"moma_{portnum}" if portnum is not None else "moma"
     service_name = f"/{service_prefix}/open_object"
     client = _get_client(node, OpenVirtualHomeObjectSrv, service_name, portnum=portnum)
 
     req = OpenVirtualHomeObjectSrv.Request()
-    req.instance_id = instance_id
+    req.instance_id = int(instance_id)
     return _call_service(node, client, req, portnum=portnum)
 
 @trace_call("detect")
